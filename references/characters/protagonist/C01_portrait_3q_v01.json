@@ -1,0 +1,29 @@
+{
+  "asset_id": "C01_portrait_3q_v01",
+  "character_id": "C01",
+  "status": "DRAFT",
+  "generation_status": "completed",
+  "job_id": "a64ba621-62b5-48da-b9fe-51a8fd0f2806",
+  "provider": "Comfy Cloud",
+  "template": "image_qwen_image_edit_2511_int8",
+  "model": "qwen_image_edit_2511_int8_convrot.safetensors",
+  "source_image": "references/characters/protagonist/face_reference_01.jpg",
+  "brief": "characters/protagonist/C01_portrait_3q_v01_brief.json",
+  "prompt": "Redraw the supplied photo as one shoulder-up 2D anime model reference of C01, a young adult man, in a 35–45° three-quarter view. Use the photo for facial likeness only; do not copy its lighting, skin color, pose, or clothing. Eye-level camera, upright head, neutral expression, soft even neutral lighting, plain light-gray background. Short dark hair with a low compact silhouette and shorter temples, an open forehead, no bangs and no parting. Elongated oval face, softly narrowing jaw and rounded chin; thick nearly straight eyebrows, almond-shaped eyes with the far eye narrower but clearly visible, and a subtly fuller lower lip. Loose matte slate-blue sweatshirt without a hood, approximately #4A5662. Fine colored outlines and restrained cel shading. No photorealism, visible 3D, facial hair, added marks, accessories, or logos.",
+  "parameters": {
+    "seed": 42001,
+    "steps": 40,
+    "cfg": 4,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "denoise": 1,
+    "lightning_enabled": false,
+    "output_count": 1
+  },
+  "output": {
+    "file": "C01_portrait_3q_v01.png",
+    "format": "PNG",
+    "width": 832,
+    "height": 1248
+  }
+}

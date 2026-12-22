@@ -1,0 +1,40 @@
+{
+  "character_id": "C01",
+  "asset_id": "C01_portrait_3q_v01",
+  "status": "DRAFT",
+  "generation_status": "not_started",
+  "character_sheet": "characters/protagonist/protagonist.md",
+  "visual_guide": "docs/visual/visual_style.md",
+  "source_image": {
+    "path": "references/characters/protagonist/face_reference_01.jpg",
+    "purpose": "Facial likeness only; not a reference for lighting or skin color.",
+    "uploaded": false
+  },
+  "comfy_cloud": {
+    "template": "image_qwen_image_edit_2511_int8",
+    "model": "qwen_image_edit_2511_int8_convrot.safetensors",
+    "reference_input": { "node_id": "41", "input": "image" },
+    "prompt_slot": "170.prompt",
+    "seed_slot": "170.seed",
+    "seed_proposed": 42001,
+    "lightning_enabled": false,
+    "steps": 40,
+    "cfg": 4,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "denoise": 1,
+    "resolution": "automatic, based on the reference via the template's scaling node",
+    "output_count": 1,
+    "output_format": "PNG",
+    "cost_estimate": {
+      "status": "not_estimated",
+      "note": "No paid API nodes found. Active GPU time is billable and not covered by the estimate."
+    }
+  },
+  "prompt": "Redraw the supplied photo as one shoulder-up 2D anime model reference of C01, a young adult man, in a 35–45° three-quarter view. Use the photo for facial likeness only; do not copy its lighting, skin color, pose, or clothing. Eye-level camera, upright head, neutral expression, soft even neutral lighting, plain light-gray background. Short dark hair with a low compact silhouette and shorter temples, an open forehead, no bangs and no parting. Elongated oval face, softly narrowing jaw and rounded chin; thick nearly straight eyebrows, almond-shaped eyes with the far eye narrower but clearly visible, and a subtly fuller lower lip. Loose matte slate-blue sweatshirt without a hood, approximately #4A5662. Fine colored outlines and restrained cel shading. No photorealism, visible 3D, facial hair, added marks, accessories, or logos.",
+  "review": [
+    "Check likeness by comparing the open forehead and haircut silhouette, face oval and chin, eyebrows and eyes, and lower lip.",
+    "Check the neutral light, three-quarter angle, and sweatshirt color independently of the photo.",
+    "Treat skin and iris colors as provisional."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "character_id": "C01",
+  "status": "DRAFT",
+  "comparison_image": "C01_views_comparison_v02.png",
+  "front": {
+    "file": "C01_front_attempt_v03.png",
+    "source_image": "C01_portrait_3q_v01.png",
+    "generation_job_id": "image_29a56b5a8001xu1hLqXrici5RL",
+    "generation_model": "openai/gpt-image-2.6-sunburst",
+    "review_status": "USABLE_AS_FRONT_DRAFT",
+    "review": "The eyes are level, both ears are visible, and the nose, lips and chin read as centered. No obvious head turn or tilt."
+  },
+  "profile": {
+    "source_image": "C01_views_comparison_v01.png",
+    "crop_xyxy_exclusive": [1234, 64, 1824, 910],
+    "nose_direction": "screen_left",
+    "anatomical_side": null
+  },
+  "alignment": {
+    "method": "Manual crown/chin landmarks, then uniform front-only scaling and translation. Profile crop reused at 1:1. No warping, rotation or mirroring.",
+    "front_source_center_x_px": 416,
+    "front_source_crown_chin_y_px": [62, 848],
+    "sheet_crown_chin_y_px": [101, 681],
+    "target_crown_to_chin_px": 580,
+    "script": "scripts/c01_compare_views.py"
+  },
+  "comparison_review": {
+    "consistent": ["Short dark haircut and open forehead", "Similar vertical band for brows and eyes", "Base of the nose at approximately the same height"],
+    "differences": ["Profile ear starts visibly higher", "Profile lip seam is slightly lower"],
+    "limitation": "Visual design comparison only. No frontal or profile photographs were available; this does not verify real facial geometry."
+  }
+}

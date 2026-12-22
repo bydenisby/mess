@@ -1,0 +1,27 @@
+{
+  "asset_id": "C01_front_attempt_v02",
+  "character_id": "C01",
+  "status": "DRAFT",
+  "generation_status": "completed",
+  "review_status": "REJECTED_AS_FRONT",
+  "review": "The output retains the anchor's three-quarter turn and head tilt despite a 0-degree camera setting. Do not use it as the front view or for front-to-profile geometry checks.",
+  "source_image": "C01_portrait_3q_v01.png",
+  "job_id": "62073222-ecc8-4190-a405-79459de842fe",
+  "parent_job_id": "2b07ce2a-5281-4aaa-a2b8-c25d2c063765",
+  "provider": "Comfy Cloud",
+  "template": "template_qwen_multiangle.app",
+  "model": "qwen_image_edit_2511_int8_convrot.safetensors",
+  "seed": 42001,
+  "conditioning": {
+    "source": "CameraAngle prompt output",
+    "horizontal_angle": 0,
+    "vertical_angle": 0,
+    "zoom": 5
+  },
+  "output": {
+    "file": "C01_front_attempt_v02.png",
+    "format": "PNG",
+    "width": 832,
+    "height": 1248
+  }
+}

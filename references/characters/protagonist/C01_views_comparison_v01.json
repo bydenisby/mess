@@ -1,0 +1,42 @@
+{
+  "character_id": "C01",
+  "status": "DRAFT",
+  "reference_image": "C01_portrait_3q_v01.png",
+  "reference_cloud_input": "6b56cbc01564f42acee29a0387bf3ea7df021d00d4c6db053c0557f56b666cad.png",
+  "comparison_image": "C01_views_comparison_v01.png",
+  "comparison_scale": {
+    "method": "Uniform scaling and vertical placement using manually estimated crown and chin positions; no rotation, mirroring, stretching, or geometry correction.",
+    "target_crown_to_chin_px": 580,
+    "reference_crown_and_chin_y_px": [111, 923],
+    "front_attempt_crown_and_chin_y_px": [112, 923],
+    "profile_crown_and_chin_y_px": [113, 868]
+  },
+  "views": [
+    {
+      "requested_view": "front_0deg",
+      "review": "REJECTED_AS_FRONT: the image retains the reference's three-quarter turn and head tilt.",
+      "file": "C01_front_attempt_v01.png",
+      "job_id": "6120abb6-7da7-4721-ab23-f93e8f492ef6",
+      "template": "image_qwen_image_edit_2511_int8",
+      "model": "qwen_image_edit_2511_int8_convrot.safetensors",
+      "seed": 42001,
+      "prompt": "Edit the supplied C01 portrait into a single shoulder-up character model view, straight-on front at 0°. Head upright and level, no roll, pitch or turn; camera at eye level. Do not copy the source image’s head tilt. Center the face on a vertical axis: both eyes and ears equally visible, level pupils, nose centered, both shoulders at rest.\n\nKeep the same young adult character, facial identity, compact short dark hair with open forehead, thick nearly straight eyebrows, almond eyes, elongated oval face, softly rounded chin and subtly fuller lower lip. Closed mouth, neutral expression. Preserve the loose matte slate-blue sweatshirt without hood or logos.\n\nEven neutral light, plain light-gray background, fine colored outlines and restrained 2D anime cel shading. On the portrait canvas leave clear space above the whole crown and below the chin for shoulders. No bangs, parting, facial hair, added marks, accessories, photorealism or 3D."
+    },
+    {
+      "requested_view": "side_90deg",
+      "review": "DRAFT: readable side silhouette, one eye and one eyebrow visible; nose points to screen left. Anatomical side not assigned.",
+      "file": "C01_profile_v01.png",
+      "job_id": "2b07ce2a-5281-4aaa-a2b8-c25d2c063765",
+      "template": "template_qwen_multiangle.app",
+      "model": "qwen_image_edit_2511_int8_convrot.safetensors",
+      "seed": 42001,
+      "conditioning": {
+        "source": "CameraAngle prompt output",
+        "horizontal_angle": 90,
+        "vertical_angle": 0,
+        "zoom": 5
+      }
+    }
+  ],
+  "review_summary": "Open forehead, short dark hair silhouette and slate-blue sweatshirt carry through to the profile. No valid front-to-profile geometry comparison is possible yet because the front attempt stayed in three-quarter view. Generated views are design interpretations, not photographic evidence of facial geometry."
+}
