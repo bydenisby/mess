@@ -1,0 +1,84 @@
+{
+  "character_id": "C02",
+  "status": "DRAFT",
+  "plan": "characters/girl/girl_generation_plan.md",
+  "style_guide": "docs/visual/visual_style.md",
+  "prompt_library": "characters/girl/girl_comfyui_prompts.md",
+  "approved_anchor_A": "references/characters/girl/character_sheet/C02_TA-01_head_front_v004_APPROVED.png",
+  "approved_left_profile_head": "references/characters/girl/character_sheet/C02_TA-02_head_L90_v004_APPROVED.png",
+  "approved_anchor_B": "references/characters/girl/character_sheet/C02_TA-01_body_front_v002_APPROVED.png",
+  "approved_right_three_quarter_body": "references/characters/girl/character_sheet/C02_TA-05_body_R40_v002_APPROVED.png",
+  "body_profiles_pilot": {
+    "manifest_key": "body_profiles_pilot",
+    "items": ["TA-02:body", "TA-03:body"],
+    "requires": ["B"],
+    "note": "First full-body side-view drafts with independent 90-degree Blender guides. Compare jacket hem and boot shape against approved TA-05 and TA-06 before approval."
+  },
+  "rear_hair_reference": {
+    "path": "references/characters/girl/character_sheet/C02_TA-06_head_back_v001_APPROVED.png",
+    "scope": "Selected source of the rear hair silhouette for TA-06. Preserve the nape opening, exposed collar and shoulder-length side masses.",
+    "approved_full_body_match": "references/characters/girl/character_sheet/C02_TA-06_body_back_v002_APPROVED.png"
+  },
+  "right_views_pilot": {
+    "manifest_key": "right_views_pilot",
+    "items": ["TA-03:head", "TA-05:body"],
+    "requires": ["A", "B"],
+    "note": "First runs, using right-side Blender guides without flipping. Compare rear hair continuity against the approved TA-06 body view."
+  },
+  "body_angle_pilot": {
+    "manifest_key": "body_angle_pilot",
+    "items": ["TA-04:body", "TA-06:body"],
+    "requires": ["B"],
+    "note": "Exploratory first runs with Blender orientation guides; cross-check against reviewed head views before signing off body angles. Do not condition on unapproved head views."
+  },
+  "next_independent_wave": {
+    "manifest_key": "new_views_pilot",
+    "items": ["TA-06:head", "TA-01:body"],
+    "requires": ["A"],
+    "note": "Both are first runs, not retries. Draft left profile correction and further review of the three-quarter views remain separate."
+  },
+  "fixed_modules": ["IDENTITY_C02", "PALETTE_C02", "WARDROBE_C02", "STYLE_SHEET"],
+  "route": {
+    "template": "api_google_nano_banana2_image_edit",
+    "resolution": "1K",
+    "seed": 20261223,
+    "bindings": {
+      "reference": ["16", "image"],
+      "prompt": ["24", "prompt"],
+      "aspect_ratio": ["24", "model.aspect_ratio"],
+      "resolution": ["24", "model.resolution"],
+      "seed": ["24", "seed"],
+      "output_prefix": ["9", "filename_prefix"]
+    },
+    "reference_policy": "One reviewed drawing per active input. Replace the demo LoadImage before submitting; do not flip. P02 is a geometry-only reference for a front correction or manual likeness QC, never visual conditioning for a turned view."
+  },
+  "registers": {
+    "head": {
+      "aspect_ratio": "1:1",
+      "prompt": "Draw one head-and-shoulders model view on a plain neutral background. Eye-level camera, head upright, shoulders relaxed and level. Include the complete silhouette of the crown and both shoulder-length hair masses where visible. Use the same skull, landmarks, local colors, hair construction and wardrobe as the checked drawing. Do not inherit its camera angle. Do not flip, label or decorate the panel.",
+      "reference_role": "The attached drawing is the checked C02 front master A. Preserve its identity rather than the projection of visible landmarks."
+    },
+    "body": {
+      "aspect_ratio": "2:3",
+      "extra_modules": ["BODY_SCALE", "FOOTWEAR_C02"],
+      "required_modules": ["FOOTWEAR_C02"],
+      "prompt": "Draw one neutral full-length standing view at the specified camera angle, with relaxed arms, both complete Chelsea boots and the full crown visible, no head tilt and no camera pitch. Use long-lens or orthographic projection with no foreshortening and a consistent floor baseline. Keep the clay overshirt, gray-beige top and straight charcoal trousers; plain wrist-level sleeve edges. Footwear is mandatory. No barefoot variant, props, lettering or decorative layout."
+    }
+  },
+  "angle_specs": {
+    "TA-01": {"angle_deg": 0, "anatomical_side": "front", "nose_screen": "center", "slug": "front", "prompt": "True front view. Center the facial axis and midline part, face and shoulders straight to camera."},
+    "TA-02": {"angle_deg": 90, "anatomical_side": "left", "nose_screen": "left", "slug": "L90", "prompt": "True 90-degree profile from her anatomical left. Nose points screen-left. Show the near left eye and eyebrow only; the far right eye and eyebrow are completely occluded. Keep the ear naturally covered where hair falls across it."},
+    "TA-03": {"angle_deg": 90, "anatomical_side": "right", "nose_screen": "right", "slug": "R90", "prompt": "True 90-degree profile from her anatomical right. Nose points screen-right. Show the near right eye and eyebrow only; the far left eye and eyebrow are completely occluded. Draw independently rather than mirroring the opposite side."},
+    "TA-04": {"angle_deg": 40, "anatomical_side": "left", "nose_screen": "left", "slug": "L40", "prompt": "Turn 40 degrees from front toward screen-left, camera on her anatomical left. Near left cheek projects wider; far eye and eyebrow look shorter. Turn the facial axis and centered hair part with the skull."},
+    "TA-05": {"angle_deg": 40, "anatomical_side": "right", "nose_screen": "right", "slug": "R40", "prompt": "Turn 40 degrees from front toward screen-right, camera on her anatomical right. Near right cheek projects wider; far eye and eyebrow look shorter. Turn the facial axis and centered hair part with the skull. Draw independently, without mirroring."},
+    "TA-06": {"angle_deg": 180, "anatomical_side": "back", "nose_screen": null, "slug": "back", "prompt": "Direct rear view at 180 degrees. Shoulders level. Show how the side hair masses join the shoulder-length rear mass, and the back of the same clay overshirt. No face, eyes, or over-the-shoulder turn."}
+  },
+  "waves": [
+    {"id": "front_gate", "items": ["TA-01:head"], "requires": [], "yields": ["A"], "status": "APPROVED", "note": "v004 approved for the front head view only."},
+    {"id": "head_pilot", "items": ["TA-02:head", "TA-04:head"], "requires": ["A"], "note": "Independent 90-degree and three-quarter tests; one batch. Review occlusion, side and projected landmark heights together."},
+    {"id": "head_remaining", "items": ["TA-03:head", "TA-05:head", "TA-06:head"], "requires": ["A", "head_pilot review"], "yields": ["V after review"]},
+    {"id": "body_front", "items": ["TA-01:body"], "requires": ["A"], "yields": ["B after review"], "note": "Use A to preserve identity and jacket. Check approximately 6.8 crown-to-chin head units before using the result as a body reference."},
+    {"id": "body_remaining", "items": ["TA-02:body", "TA-03:body", "TA-04:body", "TA-05:body", "TA-06:body"], "requires": ["B", "V"], "note": "Use reviewed full-body B as the single image input, with approved V for side-by-side manual checks. If that fails, select a verified two-input template and state separate body and head reference roles."}
+  ],
+  "output_name_pattern": "C02_{panel_id}_{register}_{slug}_v{revision}_DRAFT.png"
+}

@@ -1,0 +1,59 @@
+{
+  "revision": 0,
+  "last_node_id": 24,
+  "last_link_id": 24,
+  "nodes": [
+    {
+      "id": 24,
+      "type": "GeminiNanoBanana2V2",
+      "title": "C02 — style, identity and view",
+      "pos": [80, 80],
+      "size": [610, 590],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {"label": "image_1", "name": "model.images.image_1", "shape": 7, "type": "IMAGE", "link": null},
+        {"label": "files", "name": "model.files", "shape": 7, "type": "GEMINI_INPUT_FILES", "link": null}
+      ],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [24]},
+        {"name": "STRING", "type": "STRING", "links": null},
+        {"name": "thought_image", "type": "IMAGE", "links": null}
+      ],
+      "properties": {"cnr_id": "comfy-core", "ver": "0.20.1", "Node name for S&R": "GeminiNanoBanana2V2"},
+      "widgets_values": [
+        "Character C02.\n\nFIXED STYLE — Cinematic 2D anime character model study with realistic stylized proportions, fine colored contours, one main shadow tone, restrained soft skin transitions, and at most one small key-light catchlight per lit open eye. Use even neutral illumination, a plain neutral background and clean readable edges. Draw one panel without captions, lettering or decorative layout.\n\nFIXED IDENTITY — C02 is a young adult woman, drawn as the same recognizable, non-photorealistic 2D anime character. Her face is a soft oval, broadest at the cheeks and tapering smoothly to a rounded chin. Her moderately sized eyes taper at both corners, with a stronger upper lid and softly arched brows with tapered outer ends. She has a soft rounded nose tip, a shallow upper-lip notch and a fuller lower lip defined by a midtone. Her forehead and brows are open. Dark chestnut, midline-parted hair has moderate crown volume, two main side masses and one rear mass; each side bends broadly below the cheekbone and turns outward at shoulder length. There is no fixed side asymmetry. She has gently sloping shoulders, a natural waist and adult body proportions. Her hands have five digits each, an independently readable thumb, a narrower wrist than palm and short natural nails.\n\nPALETTE AND WARDROBE — Use these working local sRGB swatches in neutral light: skin base #C99F88, skin shadow #A7786A, dark chestnut hair #483330, hair shadow #352725, brows #4D3733, subdued brown iris #634C41, lower-lip midtone #A9746D, matte clay jacket #8B695D, gray-beige top #AAA096, charcoal trousers #393D3D. Keep face, neck and hands on the same skin base; lighting may alter appearance but does not change the materials. Keep the same matte, loose, straight-cut clay overshirt jacket with a turn-down collar, a plain gray-beige top and straight charcoal trousers. The jacket sleeves end at the wrists in a straight smooth edge, with the palms unobstructed. Keep the same costume across S02 through S04. Hands and wrists are bare of jewelry.\n\nVARIABLE VIEW — TA-01 head and shoulders only; true front view, 0 degrees, centered facial axis and midline hair part, both brows unobstructed. Eye-level camera, head upright, shoulders level and relaxed; include the full crown, both shoulders, and the shoulder-length ends. In the neutral front view, cheek width is about 0.79 of the hairline-to-chin height. The inner-eye gap is about one eye width; the open eye is about 2.4 times as wide as it is high. Let the upper lid slightly overlap the iris without a strip of white above. Lips gently closed at rest, level corners, relaxed jaw.\n\nEXCLUSIONS — No photographic or 3D finish, monochrome, heavy makeup, thick black outlines, bangs, ear tuck, hair accessories, jewelry, prints, exaggerated eyes, V-shaped chin, head tilt, wide-angle distortion, or a cropped crown. Do not draw the hidden lower-body wardrobe in this head panel. Output exactly one clean illustration.",
+        "Nano Banana 2 (Gemini 3.1 Flash Image)",
+        "1:1",
+        "1K",
+        "MINIMAL",
+        20261223,
+        "fixed",
+        "IMAGE",
+        "Output one image following the supplied character model sheet brief.",
+        1,
+        0.95
+      ]
+    },
+    {
+      "id": 9,
+      "type": "SaveImage",
+      "title": "Save draft neutral front",
+      "pos": [750, 80],
+      "size": [360, 420],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 24}],
+      "outputs": [{"name": "images", "type": "IMAGE", "links": null}],
+      "properties": {"cnr_id": "comfy-core", "ver": "0.20.1"},
+      "widgets_values": ["C02_TA-01_head_front_v002_DRAFT"]
+    }
+  ],
+  "links": [[24, 24, 0, 9, 0, "IMAGE"]],
+  "groups": [],
+  "config": {},
+  "extra": {"frontendVersion": "1.45.21", "workflowRendererVersion": "LG"},
+  "version": 0.4
+}

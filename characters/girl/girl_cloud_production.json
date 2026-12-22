@@ -1,0 +1,430 @@
+{
+  "character_id": "C02",
+  "status": "DRAFT",
+  "plan": "characters/girl/girl_generation_plan.md",
+  "prompt_library": "characters/girl/girl_comfyui_prompts.md",
+  "active_gate": "head_panel_review",
+  "turnaround_matrix": "characters/girl/workflows/C02_turnaround_matrix.json",
+  "production_order": [
+    "neutral_front",
+    "turnaround_head_and_body",
+    "facial_expressions",
+    "hair_and_face_details",
+    "body_and_gestures",
+    "character_poses",
+    "sheet_assembly"
+  ],
+  "turnaround_overview": {
+    "review_status": "AWAITING_SPEND_CONFIRMATION",
+    "purpose": "Optional one-sheet overview; not the identity master and not a replacement for the independent turnaround panels.",
+    "source_template": "api_google_nano_banana_create_turnaround_sheet",
+    "workflow_id": "8ae05874-0062-46e2-a781-267d5b46f896",
+    "workflow_version": 1,
+    "prompt": "characters/girl/girl_turnaround_overview_prompt.md",
+    "model": "gemini-3-pro-image-preview",
+    "seed": 20261222,
+    "aspect_ratio": "16:9",
+    "resolution": "2K",
+    "references": [],
+    "credit_estimate": "Approximately 34 credits per image per node catalog; total not quoted.",
+    "job_id": null
+  },
+  "neutral_front": {
+    "panel_id": "TA-01",
+    "anatomical_side": "front",
+    "screen_side": "center",
+    "view_angle_deg": 0,
+    "references": {
+      "geometry": "references/characters/girl/face_reference_02.jpg",
+      "existing_candidate": "references/characters/girl/C02_front_v02.png",
+      "design": "characters/girl/girl.md",
+      "cloud_input": "5e76c87d08a4da80d7a5546fbbc87964c0f12e3009987d025ef3d57fe365ecec.png",
+      "preprocessing": "EXIF transpose, RGB conversion, centered on a 1024x1024 #7F7F7F canvas without scaling or flipping"
+    },
+    "review_status": "APPROVED",
+    "approved_anchor": "front_refinement_v004",
+    "user_workflow_rerun": {
+      "review_status": "NOT_ADMITTED_AS_PROFILE_REFERENCE",
+      "workflow_id": "b63657e5-5fe1-4db3-9af1-ff5e6e93086e",
+      "workflow_version": 1,
+      "input_overrides": {},
+      "job_id": "e2404514-e010-441e-a980-d63fe089efea",
+      "job_status": "COMPLETED",
+      "dimensions_actual": [1024, 1024],
+      "output_path": "references/characters/girl/character_sheet/C02_TA-01_head_front_v003_DRAFT.png",
+      "preliminary_review_notes": [
+        "Head-and-shoulders framing is closer to the requested panel than v002; full crown remains visible.",
+        "Muted palette and plain wardrobe remain readable. Upper eyelid and nose lines are still prominent; check likeness before using as the turnaround master."
+      ]
+    },
+    "front_refinement_v004": {
+      "review_status": "APPROVED",
+      "approval_scope": "TA-01 head only; anchor A for the C02 turnaround, not approval of the remaining views or full sheet",
+      "from_prompt_id": "e2404514-e010-441e-a980-d63fe089efea",
+      "reference": "references/characters/girl/face_reference_02.jpg",
+      "cloud_input": "8f2e4a0e69f2c2ac816aa830426ebeffdfeabe19d6da58bdee760f82366597d5.jpg",
+      "reference_role": "Observed frontal facial geometry only; no photographic styling, makeup, expression or clothes.",
+      "prompt_override_node": "24",
+      "prompt_append": "TA-01 REFINEMENT — These directions take priority over any interpretation of the photograph's styling. Use the photo only for observed facial geometry. Preserve the true frontal, upright head-and-shoulders framing, flat neutral light, complete crown, open forehead, centered part, existing 2D palette and plain clay overshirt. Make the brows and upper eyelid lines finer and softer; keep both eyes relaxed and distinctly outlined without heavy eyeliner. Restore the soft cheek breadth and taper gradually to a rounded, not pointed, chin. Keep the lips gently closed and define the fuller lower lip by a soft muted midtone, not a continuous outline. Soften the jagged turned-out hair tips into one broad gentle bend on each side at shoulder level; do not tuck hair behind the ears. Keep the image a clean single model-sheet illustration.",
+      "job_id": "5efed28c-2496-4151-bc94-1a689198dc93",
+      "job_status": "COMPLETED",
+      "dimensions_actual": [1024, 1024],
+      "output_path": "references/characters/girl/character_sheet/C02_TA-01_head_front_v004_APPROVED.png",
+      "preliminary_review_notes": [
+        "Front head-and-shoulders framing and wardrobe are preserved. Nose and lower-lip transitions are softer than in v003.",
+        "Upper eyelid lines and brows remain pronounced, hair tips are still pointed and the skin reads lighter. Keep the approved identity and avoid amplifying these details in other views."
+      ]
+    },
+    "style_first_candidate": {
+      "review_status": "AWAITING_FRONT_REVIEW",
+      "workflow_file": "characters/girl/workflows/C02_TA-01_neutral_front_v002.json",
+      "workflow_id": "1daef4fb-cfba-4f21-8720-15f5627c2bc5",
+      "workflow_version": 1,
+      "template": "api_google_nano_banana2_text_to_image",
+      "model": "Nano Banana 2 (Gemini 3.1 Flash Image)",
+      "seed": 20261223,
+      "aspect_ratio": "1:1",
+      "resolution": "1K",
+      "conditioning_references": [],
+      "manual_likeness_reference": "references/characters/girl/face_reference_02.jpg",
+      "estimate_credits_per_image": 18,
+      "estimate_total_credits": null,
+      "job_id": "5e023baa-8879-4bca-9bcd-305903e5fa26",
+      "job_status": "COMPLETED",
+      "dimensions_actual": [1024, 1024],
+      "output_path": "references/characters/girl/character_sheet/C02_TA-01_head_front_v002_DRAFT.png",
+      "preliminary_review_notes": [
+        "Frontal 2D illustration with open forehead, center part, closed mouth and muted plain clay jacket; no photographic texture or floral print.",
+        "Crop extends to the waist instead of head and shoulders. Upper eyelid lines and brows read strong; both ears are partially visible.",
+        "Do not use as conditioning for other angles before likeness, facial landmarks and hair volume are reviewed."
+      ]
+    },
+    "existing_candidate_review": {
+      "conditioning_allowed": false,
+      "notes": [
+        "Open forehead and center part pass; excessive side volume and exposed ears do not establish canonical hair geometry.",
+        "Rounded chin passes; cheek-width-to-face-height ratio appears closer to 0.69 than 0.79 (rough visual estimate, not landmark-verified).",
+        "Tapered eyes pass; brows and upper lash line are heavier than intended.",
+        "Closed mouth and fuller lower lip pass."
+      ]
+    },
+    "fallback_run": {
+      "review_status": "REJECTED_AS_IDENTITY_MASTER",
+      "reference_role": "P02 for face geometry and open forehead only; F0 and P01 excluded from conditioning",
+      "template": "flux_kontext_dev_basic",
+      "model": "flux1-dev-kontext_fp8_scaled.safetensors",
+      "job_id": "482ef5a1-607a-4f56-b826-d9940384ca7f",
+      "seed": 20261222,
+      "dimensions_target": [1024, 1024],
+      "dimensions_actual": [1024, 1024],
+      "prompt_version": "C02_TA-01_head_photo_v001_DRAFT",
+      "positive_prompt_parts": [
+        {"text": "Character C02."},
+        {"module": "IDENTITY_C02"},
+        {"text": "Draw a single true frontal head-and-shoulders model view at eye level, full crown and both shoulders in frame. Keep the facial axis and midline part centered, head upright, shoulders level and relaxed, gaze forward and both eyebrows unobstructed."},
+        {"module": "PALETTE_C02"},
+        {"module": "WARDROBE_C02"},
+        {"module": "STYLE_SHEET"},
+        {"module": "NEUTRAL_FACE"},
+        {"module": "REF_PHOTO02", "substitutions": {"{slot}": "1"}},
+        {"module": "KEEP_RULES"},
+        {"text": "Use two simple, moderate side hair masses with soft temple transitions; do not expose the ears by tucking the hair. Use softly tapered brows and a fine upper-lid line rather than heavy makeup."}
+      ],
+      "negative_prompt": null,
+      "template_bindings": {
+        "prompt_input": {"node_id": "192:6", "input_name": "text"},
+        "active_image_input": {"node_id": "190", "input_name": "image"},
+        "seed_input": {"node_id": "192:31", "input_name": "seed"}
+      },
+      "credit_estimate": "NOT_ESTIMATED_GPU_TIME_BILLED",
+      "output_path": "references/characters/girl/character_sheet/C02_TA-01_head_front_v001_DRAFT.png",
+      "review_notes": [
+        "Front view, centered part, open forehead, rounded chin and closed lips are readable.",
+        "Image is near-monochrome and photorealistic rather than the specified 2D anime model study.",
+        "The conditioning photograph's floral wardrobe and strong eye styling carried over instead of the specified plain top and clay jacket.",
+        "Keep as a test output only; do not condition later panels on it."
+      ],
+      "failed_submission": {
+        "job_id": "7a9ed6e9-1a5c-47b2-b545-21450287a5c5",
+        "status": "VALIDATION_FAILED",
+        "billed": false,
+        "reason": "The declared 192.text slot bound to the CLIP loader name instead of the prompt."
+      }
+    }
+  },
+  "head_pilot": {
+    "review_status": "APPROVED_VISUALS_TECHNICAL_CORRECTION_PENDING",
+    "reference_anchor": "A",
+    "reference_job_id": "5efed28c-2496-4151-bc94-1a689198dc93",
+    "cloud_input": "14730aec60162dffe391bc8ef2ccd1268cf00c6fd1e83bb41edfee2718de345d.png",
+    "template": "api_google_nano_banana2_image_edit",
+    "seed": 20261223,
+    "aspect_ratio": "1:1",
+    "resolution": "1K",
+    "estimate_credits_per_image": 18,
+    "batch_id": "batch_eyJ2IjoxLCJpdGVtcyI6W3siaWQiOiI5NDZjNTk1ZS0yYzRkLTQ3NDgtOTgxZS0xMDcxNzUzZDJjZWMiLCJsYWJlbCI6IkMwMl9UQS0wMl9oZWFkX0w5MF92MDAxX0RSQUZUIn0seyJpZCI6ImMyN2UxYjllLTAzN2EtNDQ1Mi04OGM5LWVkNGMzMWY1N2ZhYiIsImxhYmVsIjoiQzAyX1RBLTA0X2hlYWRfTDQwX3YwMDFfRFJBRlQifV19",
+    "panels": [
+      {
+        "panel_id": "TA-02", "register": "head", "output_prefix": "C02_TA-02_head_L90_v001_DRAFT",
+        "job_id": "946c595e-2c4d-4748-981e-1071753d2cec", "job_status": "COMPLETED",
+        "output_path": "references/characters/girl/character_sheet/C02_head_oblique_left_v001_APPROVED.png",
+        "dimensions_actual": [1024, 1024],
+        "review_status": "APPROVED",
+        "technical_status": "NOT_A_TRUE_PROFILE",
+        "review_note": "Nose points screen-left, but the far eye and brow are visible; not a true 90-degree profile."
+      },
+      {
+        "panel_id": "TA-04", "register": "head", "output_prefix": "C02_TA-04_head_L40_v001_DRAFT",
+        "job_id": "c27e1b9e-037a-4452-88c9-ed4c31f57fab", "job_status": "COMPLETED",
+        "output_path": "references/characters/girl/character_sheet/C02_TA-05_head_R3Q_v001_APPROVED.png",
+        "dimensions_actual": [1024, 1024],
+        "review_status": "APPROVED",
+        "technical_status": "RIGHT_THREE_QUARTER_ANGLE_UNVERIFIED",
+        "candidate_for_panel_id": "TA-05",
+        "review_note": "Nose points screen-right, not left; do not flip or treat as TA-04. Check the 35–45 degree band before closing TA-05."
+      }
+    ]
+  },
+  "head_geometry_correction": {
+    "review_status": "PARTIAL_TECHNICAL_PASS",
+    "template": "api_nano_banana_pro",
+    "model": "gemini-3-pro-image-preview",
+    "identity_reference_slot": "11.image",
+    "structure_reference_slot": "12.image",
+    "seed": 20261223,
+    "aspect_ratio": "1:1",
+    "resolution": "1K",
+    "estimate_credits_per_image": 34,
+    "batch_id": "batch_eyJ2IjoxLCJpdGVtcyI6W3siaWQiOiJjZmM1MDM1Zi1mNjU5LTRkYzgtYWQ5Yi05M2NkMGYxYzU0ZmEiLCJsYWJlbCI6IkMwMl9UQS0wMl9oZWFkX0w5MF92MDAyX0RSQUZUIn0seyJpZCI6IjkwZWFkM2ZkLWMwMjQtNGYyMS1iODgzLTczNjRiOGEzYzIzMSIsImxhYmVsIjoiQzAyX1RBLTA0X2hlYWRfTDQwX3YwMDJfRFJBRlQifV19",
+    "panels": [
+      {
+        "panel_id": "TA-02", "guide": "characters/girl/workflows/angle_guides/C02_angle_guide_L90.png",
+        "guide_cloud_input": "9a77ab7498a9c499742b1f96d37333acdf5019dbfc7037d23381076e40610d85.png",
+        "job_id": "cfc5035f-f659-4dc8-ad9b-93cd0f1c54fa", "job_status": "COMPLETED",
+        "output_path": "references/characters/girl/character_sheet/C02_TA-02_head_L90_v002_DRAFT.png",
+        "dimensions_actual": [1024, 1024], "review_status": "NEEDS_PROFILE_CORRECTION",
+        "review_note": "Correct screen-left direction, but far eye and brow are still exposed. A further full-image rerun with the same setup is not recommended."
+      },
+      {
+        "panel_id": "TA-04", "guide": "characters/girl/workflows/angle_guides/C02_angle_guide_L40.png",
+        "guide_cloud_input": "f655d4a4d1fd243f26bd3d620f4206bbaf83e91713f165755be25135a39b1ba0.png",
+        "job_id": "90ead3fd-c024-4f21-b883-7364b8a3c231", "job_status": "COMPLETED",
+        "output_path": "references/characters/girl/character_sheet/C02_TA-04_head_L40_v002_DRAFT.png",
+        "dimensions_actual": [1024, 1024], "review_status": "AWAITING_VISUAL_APPROVAL",
+        "review_note": "Correct screen-left three-quarter projection, with the far eye shorter and consistent wardrobe and hair. Nominal guide angle 40 degrees, not a measured image angle."
+      }
+    ]
+  },
+  "new_views_pilot": {
+    "review_status": "AWAITING_PANEL_REVIEW",
+    "reference_anchor": "A",
+    "reference_job_id": "5efed28c-2496-4151-bc94-1a689198dc93",
+    "reference_cloud_input": "14730aec60162dffe391bc8ef2ccd1268cf00c6fd1e83bb41edfee2718de345d.png",
+    "seed": 20261223,
+    "resolution": "1K",
+    "batch_id": "batch_eyJ2IjoxLCJpdGVtcyI6W3siaWQiOiI2Mjk0NmVjNy1lZDE3LTQ2YjEtOTk0MC0wYWQ2MDBjYmMyODciLCJsYWJlbCI6IkMwMl9UQS0wNl9oZWFkX2JhY2tfdjAwMV9EUkFGVCJ9LHsiaWQiOiI4MWYyNjZhYi01ZmQzLTRjNzAtYWJhZS0wYzMzNGIwYzFjMjYiLCJsYWJlbCI6IkMwMl9UQS0wMV9ib2R5X2Zyb250X3YwMDFfRFJBRlQifV19",
+    "panels": [
+      {
+        "panel_id": "TA-06", "register": "head", "anatomical_side": "back", "view_angle_deg": 180,
+        "template": "api_nano_banana_pro", "aspect_ratio": "1:1", "estimate_credits": 34,
+        "guide": "characters/girl/workflows/angle_guides/C02_angle_guide_BACK.png",
+        "guide_cloud_input": "0ed45f2d89190f232a6b6a58319933197fdba041dcc26a487632839ee3b0135d.png",
+        "output_prefix": "C02_TA-06_head_back_v001_DRAFT",
+        "job_id": "62946ec7-ed17-46b1-9940-0ad600cbc287",
+        "job_status": "COMPLETED",
+        "output_path": "references/characters/girl/character_sheet/C02_TA-06_head_back_v001_APPROVED.png",
+        "review_status": "APPROVED",
+        "dimensions_actual": [1024, 1024],
+        "review_note": "Direct rear read with no facial features; shoulder-length hair and jacket carry over. The rear hair split and exposed nape are unverified design choices.",
+        "view_prompt": "Direct rear view at 180 degrees, the camera sees only the back of the head and shoulders. Match the gray mannequin camera direction and level shoulders, not its anatomy, bald silhouette, materials or lighting. The reference drawing sets the dark chestnut hair, muted palette and clay overshirt only; never copy the front projection. Show the full crown and how the side masses join the shoulder-length rear hair mass. Leave a little plain background above the crown. No visible facial features, no over-the-shoulder turn, no front buttons or front neckline, no new decorative seams or accessories."
+      },
+      {
+        "panel_id": "TA-01", "register": "body", "anatomical_side": "front", "view_angle_deg": 0,
+        "template": "api_google_nano_banana2_image_edit", "aspect_ratio": "2:3", "estimate_credits": 18,
+        "output_prefix": "C02_TA-01_body_front_v001_DRAFT",
+        "job_id": "81f266ab-5fd3-4c70-abae-0c334b0c1c26",
+        "job_status": "COMPLETED",
+        "output_path": "references/characters/girl/character_sheet/C02_TA-01_body_front_v001_DRAFT.png",
+        "dimensions_actual": [848, 1264],
+        "review_note": "Full frontal standing frame with whole crown and both bare feet, and matching wardrobe. Rough visual crown-to-chin estimate is about 6.3 head units, short of working target 6.8; do not promote to body anchor B before scale review.",
+        "view_prompt": "True front 0-degree full-body model sheet in a tall frame, from the top of the hair to both bare feet; leave clear space above the crown and under the feet. Upright neutral stance, weight equally supported, pelvis and shoulders level, arms relaxed at the sides and slightly clear of the torso, hands visible. Neutral long-lens or orthographic view without camera pitch or foreshortening. Adult proportions: full standing height about 6.8 crown-to-chin head units. Keep the shoulder-length hair, face and clay overshirt from the reference, with smooth straight wrist-level sleeve edges, a plain gray-beige top and straight charcoal trousers. Bare feet are only for the technical scale check. Both feet on the same floor line, no prop, no shoe design, no ruler and no labels."
+      }
+    ]
+  },
+  "body_front_with_footwear": {
+    "review_status": "APPROVED",
+    "approval_scope": "Body front only, accepted as turnaround anchor B; no further panel or measured anatomy is approved.",
+    "panel_id": "TA-01",
+    "register": "body",
+    "from_prompt_id": "81f266ab-5fd3-4c70-abae-0c334b0c1c26",
+    "identity_reference": "A",
+    "footwear_reference": "https://www.vagabond.com/gb/jillian-6243-001-20/",
+    "footwear_reference_role": "Human silhouette check only; the generation uses FOOTWEAR_C02 as text and does not ingest a product image.",
+    "required_module": "FOOTWEAR_C02",
+    "edited_view_prompt": "True front 0-degree full-body model sheet in a tall frame, from the top of the hair to the bottom of both boots; leave clear space above the crown and under both soles. Upright neutral stance, weight equally supported, pelvis and shoulders level, arms relaxed at the sides and slightly clear of the torso, hands visible. Neutral long-lens or orthographic view without camera pitch or foreshortening. Adult proportions: full standing anatomical height, excluding footwear, about 6.8 crown-to-chin head units. Keep the shoulder-length hair, face and clay overshirt from the reference, with smooth straight wrist-level sleeve edges, a plain gray-beige top and straight charcoal trousers. No prop, ruler or labels.",
+    "estimate_credits_per_image": 18,
+    "job_id": "e8ce16b7-c3a0-40a7-95fe-a01b3d23fa39",
+    "job_status": "COMPLETED",
+    "workflow_id": "50b5a910-5c17-4dc5-ac39-248a6d42aa4e",
+    "workflow_version": 1,
+    "dimensions_actual": [848, 1264],
+    "output_path": "references/characters/girl/character_sheet/C02_TA-01_body_front_v002_APPROVED.png",
+    "review_note": "Both dark brown Chelsea boots are fully visible. Slight outward toe angle accepted visually; anatomical head-unit scale was not independently verified."
+  },
+  "body_angle_pilot": {
+    "review_status": "AWAITING_PANEL_REVIEW",
+    "reference_anchor": "B",
+    "reference_job_id": "e8ce16b7-c3a0-40a7-95fe-a01b3d23fa39",
+    "reference_cloud_input": "df9c799f6b9f9c14ae7449e756c750a7832c9193f69a0b3a8c09012f3253743b.png",
+    "template": "api_nano_banana_pro",
+    "seed": 20261223, "aspect_ratio": "2:3", "resolution": "1K",
+    "estimate_credits_per_image": 34,
+    "batch_id": "batch_eyJ2IjoxLCJpdGVtcyI6W3siaWQiOiJjYjIxZjFhMS01YjZjLTQ5MDgtYjkxNC0yNDc1YjNkYmFmNzQiLCJsYWJlbCI6IkMwMl9UQS0wNF9ib2R5X0w0MF92MDAxX0RSQUZUIn0seyJpZCI6ImY5ZWJkMWZjLWNkYWEtNGZjZC05YTQ2LTY4MWNhYTYxYWViNyIsImxhYmVsIjoiQzAyX1RBLTA2X2JvZHlfYmFja192MDAxX0RSQUZUIn1dfQ",
+    "panels": [
+      {
+        "panel_id": "TA-04", "register": "body", "guide": "characters/girl/workflows/angle_guides/C02_angle_guide_body_L40.png",
+        "guide_cloud_input": "f7025198a7f7ae2867a4b2ac7f03a3de8f6861ebd729467ae2d560726ce52079.png",
+        "job_id": "cb21f1a1-5b6c-4908-b914-2475b3dbaf74", "job_status": "COMPLETED",
+        "output_path": "references/characters/girl/character_sheet/C02_TA-04_body_L40_v001_APPROVED.png",
+        "review_status": "APPROVED",
+        "dimensions_actual": [848, 1264],
+        "review_note": "Left-facing whole-body three-quarter view. Both Chelsea boots and the matching wardrobe are visible. Check alignment and proportions against B at layout review."
+      },
+      {
+        "panel_id": "TA-06", "register": "body", "guide": "characters/girl/workflows/angle_guides/C02_angle_guide_body_BACK.png",
+        "guide_cloud_input": "1db6ac056127ff94a21e5939acf7a8388940647bc0abf7447a9641a04a6df683.png",
+        "job_id": "f9ebd1fc-cdaa-4fcd-9a46-681caa61aeb7", "job_status": "COMPLETED",
+        "output_path": "references/characters/girl/character_sheet/C02_TA-06_body_back_v001_DRAFT.png",
+        "dimensions_actual": [848, 1264],
+        "review_note": "Direct rear whole-body view with both Chelsea heels visible. Rear hair covers the nape and collar, unlike the separate TA-06 head candidate; reconcile before approving a shared rear design."
+      }
+    ]
+  },
+  "rear_silhouette_match": {
+    "review_status": "APPROVED",
+    "approval_scope": "TA-06 full-body rear v002; the selected head plate is still a hairstyle reference only.",
+    "panel_id": "TA-06",
+    "register": "body",
+    "from_prompt_id": "f9ebd1fc-cdaa-4fcd-9a46-681caa61aeb7",
+    "canvas": {
+      "slot": "11.image",
+      "local_path": "references/characters/girl/character_sheet/C02_TA-06_body_back_v001_DRAFT.png",
+      "cloud_input": "643f2ee2a29d3bbd30a0d7b47302edd3a7182285138269cc5d888386f8207ba8.png"
+    },
+    "selected_rear_hair_reference": {
+      "slot": "12.image",
+      "local_path": "references/characters/girl/character_sheet/C02_TA-06_head_back_v001_APPROVED.png",
+      "cloud_input": "a7817a19a80b05eb49fb0151167099d13618b71fa2f1d2d67515c6781564b846.png",
+      "role": "Use this approved head plate only for the rear hairstyle silhouette in this edit."
+    },
+    "prompt": "Make one targeted illustration edit. Image 1 is the full-body rear plate to retain; image 2 is the sole reference for the rear hairstyle. Keep image 1's exact tall 2:3 framing, head scale and placement, direct 180-degree view, body proportions, stance, arms, hands, jacket, trousers, Chelsea boots, background and style. Change only the hair silhouette and the small exposure of the nape and collar beneath it. At the same head scale, match image 2's centered crown and balanced shoulder-length side waves, one broad outward curl on each side with the same outer contours, and the separated lower hair masses making the same small central triangular opening at the nape, with a little of the existing collar visible. Remove the long hanging central lock that covers the nape in image 1. Do not import image 2's closer crop, enlarge the head, change the placement or length of the body, redraw the clothes or boots, introduce a face, or add lettering. Return one complete full-body rear illustration with crown and both soles in frame.",
+    "estimate_credits_per_image": 34,
+    "job_id": "22726ab6-a706-4d28-b643-bb068db157cc",
+    "job_status": "COMPLETED",
+    "dimensions_actual": [848, 1264],
+    "output_path": "references/characters/girl/character_sheet/C02_TA-06_body_back_v002_APPROVED.png",
+    "review_note": "The two shoulder-level side masses and central triangular nape opening now match the selected rear hair design visually. Existing stance, clothing and Chelsea silhouette read unchanged."
+  },
+  "right_views_pilot": {
+    "review_status": "AWAITING_PANEL_REVIEW",
+    "template": "api_nano_banana_pro",
+    "guide_slot": "11.image",
+    "design_slot": "12.image",
+    "seed": 20261223,
+    "resolution": "1K",
+    "estimate_credits_per_image": 34,
+    "batch_id": "batch_eyJ2IjoxLCJpdGVtcyI6W3siaWQiOiJkZTk0ODA4NS0yNWI1LTRmY2YtOTY3ZC1hOWMxZWVjNDU1YzEiLCJsYWJlbCI6IkMwMl9UQS0wM19oZWFkX1I5MF92MDAxX0RSQUZUIn0seyJpZCI6IjEzNjI1NGZmLTZkZDItNGEyOS05NzQ2LTg5ODI3MDJmNDI0OCIsImxhYmVsIjoiQzAyX1RBLTA1X2JvZHlfUjQwX3YwMDFfRFJBRlQifV19",
+    "panels": [
+      {
+        "panel_id": "TA-03", "register": "head", "aspect_ratio": "1:1", "design_anchor": "A",
+        "design_cloud_input": "14730aec60162dffe391bc8ef2ccd1268cf00c6fd1e83bb41edfee2718de345d.png",
+        "guide": "characters/girl/workflows/angle_guides/C02_angle_guide_R90.png", "guide_cloud_input": "ef41b3edd77a904de82347330e9fcc19434ab2c014343515786d64891a85ca2a.png",
+        "job_id": "de948085-25b5-4fcf-967d-a9c1eec455c1", "job_status": "COMPLETED",
+        "output_path": "references/characters/girl/character_sheet/C02_TA-03_head_R90_v001_DRAFT.png", "dimensions_actual": [1024, 1024],
+        "review_note": "Correct screen-right profile; one eye and brow are visible. Check the elongated rear hair mass, forward strand and warmer jacket against the approved references before accepting."
+      },
+      {
+        "panel_id": "TA-05", "register": "body", "aspect_ratio": "2:3", "design_anchor": "B",
+        "design_cloud_input": "df9c799f6b9f9c14ae7449e756c750a7832c9193f69a0b3a8c09012f3253743b.png",
+        "guide": "characters/girl/workflows/angle_guides/C02_angle_guide_body_R40.png", "guide_cloud_input": "67869a933606df36fed7a906b9d23647a34e5e7fe098e5389b2975c5d3da29d9.png",
+        "job_id": "136254ff-6dd2-4a29-9746-8982702f4248", "job_status": "COMPLETED",
+        "output_path": "references/characters/girl/character_sheet/C02_TA-05_body_R40_v001_DRAFT.png", "dimensions_actual": [848, 1264],
+        "review_status": "REJECTED_BY_USER",
+        "review_note": "Correct screen-right three-quarter orientation, both Chelsea boots visible. The model shortened the overshirt and added a visible slanted pocket and hem band; use B for continuity correction, not this draft as costume source."
+      }
+    ]
+  },
+  "right_body_wardrobe_match": {
+    "review_status": "APPROVED",
+    "approval_scope": "TA-05 full-body right three-quarter v002 only.",
+    "panel_id": "TA-05",
+    "register": "body",
+    "from_prompt_id": "136254ff-6dd2-4a29-9746-8982702f4248",
+    "template": "api_nano_banana_pro",
+    "reference_anchor": "B",
+    "prompt_append": "MANDATORY GARMENT CONTINUITY — Keep the overshirt from image 2 as the exact pattern. It is a loose, straight, open-front matte muted clay shirt-jacket with a plain turn-down collar and straight hanging front edges. Its simple hem reaches the lower hip just below the fullest hip, well below the trouser waistband, roughly level with the upper part of the relaxed hand. Carry that same hem height around the body at the new right three-quarter angle. No slanted or welt pockets, no visible pocket of any kind, no hem band or waistband, no elastic gathering, no bomber shape, no cropped cut, no extra seams or decorative panels. Keep simple smooth wrist cuffs. Do not change the right-facing 40-degree whole-body angle, hair, trousers or Chelsea boots; both complete boots stay visible.",
+    "estimate_credits_per_image": 34,
+    "job_id": "6baa66f2-bf9a-4831-b10e-961b249e6be8",
+    "job_status": "COMPLETED",
+    "dimensions_actual": [848, 1264],
+    "output_path": "references/characters/girl/character_sheet/C02_TA-05_body_R40_v002_APPROVED.png",
+    "review_note": "Straight open overshirt reaches below the waistband to the hip; no slanted pocket or hem band. Right three-quarter orientation and both Chelsea boots read clearly."
+  },
+  "body_profiles_pilot": {
+    "review_status": "APPROVED",
+    "template": "api_nano_banana_pro",
+    "reference_anchor": "B",
+    "reference_cloud_input": "df9c799f6b9f9c14ae7449e756c750a7832c9193f69a0b3a8c09012f3253743b.png",
+    "guide_slot": "11.image",
+    "design_slot": "12.image",
+    "seed": 20261223, "aspect_ratio": "2:3", "resolution": "1K",
+    "estimate_credits_per_image": 34,
+    "batch_id": "batch_eyJ2IjoxLCJpdGVtcyI6W3siaWQiOiI1ZjM2YzdhOS0zNjNhLTQ4NzctOWNjNC0zNDgyODNhYWM0OTkiLCJsYWJlbCI6IkMwMl9UQS0wMl9ib2R5X0w5MF92MDAxX0RSQUZUIn0seyJpZCI6Ijg2OGY5YjI1LTAyYWItNDMyYS04NWU5LWI1YjE0MDgyMzQyNSIsImxhYmVsIjoiQzAyX1RBLTAzX2JvZHlfUjkwX3YwMDFfRFJBRlQifV19",
+    "panels": [
+      {
+        "panel_id": "TA-02", "register": "body", "anatomical_side": "left", "view_angle_deg": 90,
+        "guide": "characters/girl/workflows/angle_guides/C02_angle_guide_body_L90.png", "guide_cloud_input": "d7eca97972d3646e3422bdb912b05cb12754afa9aae7c58081e814658b8b7c31.png",
+        "job_id": "5f36c7a9-363a-4877-9cc4-348283aac499", "job_status": "COMPLETED",
+        "output_path": "references/characters/girl/character_sheet/C02_TA-02_body_L90_v001_APPROVED.png", "dimensions_actual": [848, 1264],
+        "review_status": "APPROVED",
+        "review_note": "Faces screen-left; only one eye and brow visible; coat hem and both Chelsea boots read clearly. Head crop selected as a structural reference for the separate left head profile."
+      },
+      {
+        "panel_id": "TA-03", "register": "body", "anatomical_side": "right", "view_angle_deg": 90,
+        "guide": "characters/girl/workflows/angle_guides/C02_angle_guide_body_R90.png", "guide_cloud_input": "35710815c6990c38c3d7b17237cad724212dea4886bae523bb58af06ae3bd956.png",
+        "job_id": "868f9b25-02ab-432a-85e9-b5b140823425", "job_status": "COMPLETED",
+        "output_path": "references/characters/girl/character_sheet/C02_TA-03_body_R90_v001_APPROVED.png", "dimensions_actual": [848, 1264],
+        "review_status": "APPROVED",
+        "review_note": "Faces screen-right; only one eye and brow visible; coat hem reads correctly. Boots largely overlap and a floor line was generated, unlike other panels; normalize for the final sheet if accepted."
+      }
+    ]
+  },
+  "left_head_profile_from_body": {
+    "review_status": "APPROVED",
+    "approved_revision": "left_head_profile_cleanup",
+    "panel_id": "TA-02", "register": "head", "anatomical_side": "left", "view_angle_deg": 90,
+    "template": "api_google_nano_banana2_image_edit",
+    "source": "references/characters/girl/character_sheet/C02_TA-02_body_L90_v001_APPROVED.png",
+    "reference_crop": "characters/girl/workflows/reference_crops/C02_TA-02_head_L90_from_approved_body.png",
+    "crop_xywh": [276, 33, 330, 330],
+    "cloud_input": "0e3285c37ed7073564164ac6da96bd640fd67c17d1e5bc2566c0b3060681d070.png",
+    "prompt": "Redraw the attached approved C02 head crop as a clean high-resolution square head-and-shoulders model panel. This is a faithful redraw of the exact left 90-degree silhouette, not a new camera angle. Match the nose pointing screen-left, the same forehead, nose tip, gently closed lips and rounded chin on the outer outline, with exactly one eye and one brow visible. No far eyelash, eye, brow or cheek. Do not extend the nose, turn the head, or invent hidden features. Preserve the chestnut side wave and shoulder-length rear hair, existing clothing and muted clay turn-down collar, neutral light, fine colored 2D contours and flat neutral background. Keep the full crown, hair ends and shoulder line in the square frame with breathing room. One image, no labels.",
+    "seed": 20261223, "aspect_ratio": "1:1", "resolution": "1K",
+    "estimate_credits_per_image": 18,
+    "job_id": "0184e3e0-b4df-4b84-9a8d-c2796260fa27",
+    "job_status": "COMPLETED",
+    "dimensions_actual": [1024, 1024],
+    "output_path": "references/characters/girl/character_sheet/C02_TA-02_head_L90_v003_DRAFT.png",
+    "review_note": "Left-facing silhouette and single visible iris and brow retained, but a small far-eyelash mark projects at the bridge. Remove it locally before technical acceptance as strict 90 degrees; do not repeat a full render."
+  },
+  "left_head_profile_cleanup": {
+    "review_status": "APPROVED",
+    "panel_id": "TA-02", "register": "head", "anatomical_side": "left", "view_angle_deg": 90,
+    "source_path": "references/characters/girl/character_sheet/C02_TA-02_head_L90_v003_DRAFT.png",
+    "source_job_id": "0184e3e0-b4df-4b84-9a8d-c2796260fa27",
+    "postprocess": "Localized far-eyelash removal with adjacent scanline interpolation. No cloud job or full render.",
+    "verified_pixel_bounds_xywh": [227, 392, 20, 12],
+    "dimensions_actual": [1024, 1024],
+    "output_path": "references/characters/girl/character_sheet/C02_TA-02_head_L90_v004_APPROVED.png"
+  }
+}
